@@ -1,156 +1,388 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday!</title>
+<title>Yusuf's Birthday Quest</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg, #1b102b, #49244f, #a34c70);
+  margin: 0;
+  font-family: Arial, sans-serif;
   color: white;
   text-align: center;
-  overflow-x: hidden;
+  background: linear-gradient(160deg, #100d29, #302052, #704477);
+  min-height: 100vh;
 }
 
-.container {
-  padding: 70px 20px 40px;
-  max-width: 600px;
-  margin: auto;
+header {
+  padding: 28px 12px 10px;
 }
 
 .tag {
-  color: #ffc9df;
+  color: #e6c5ff;
   letter-spacing: 4px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 h1 {
-  font-size: 45px;
-  margin: 25px 0 15px;
-  color: #ffcfdf;
+  color: #ffd5ef;
+  font-size: clamp(28px, 8vw, 42px);
+  margin: 15px 0 8px;
+  text-shadow: 0 0 15px #e68bff;
 }
 
-.name {
-  font-size: 32px;
-  color: #ffe7a9;
-  margin-bottom: 20px;
+.subtitle {
+  color: #e7d9f5;
+  line-height: 1.6;
+  padding: 0 12px;
 }
 
-p {
-  line-height: 1.8;
-  font-size: 17px;
-  color: #f8e9f2;
+.panel {
+  width: min(94%, 430px);
+  margin: 18px auto;
+  padding: 18px;
+  border-radius: 22px;
+  background: #ffffff12;
+  border: 1px solid #ffffff35;
+  box-shadow: 0 10px 35px #09051e70;
 }
 
-.cake {
-  font-size: 90px;
-  margin: 35px 0;
-  animation: bounce 2s infinite;
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 8px 0 14px;
+  color: #ffe4fa;
+  font-weight: bold;
 }
 
-@keyframes bounce {
-  50% { transform: translateY(-12px); }
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: auto;
+  border: 2px solid #d9aaff;
+  border-radius: 15px;
+  background: linear-gradient(#171438, #493268);
+  touch-action: none;
+}
+
+.hint {
+  font-size: 13px;
+  color: #e5d4f3;
+  line-height: 1.5;
 }
 
 button {
-  padding: 15px 28px;
-  margin: 12px;
-  border: none;
+  background: #f4b8e6;
+  color: #291536;
+  border: 0;
   border-radius: 30px;
-  background: #ffb6d0;
-  color: #35152d;
-  font-size: 16px;
+  padding: 13px 23px;
+  margin: 7px;
+  font-weight: bold;
+  font-size: 15px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #ffe1ec;
+button:active {
+  transform: scale(.96);
+}
+
+#message {
+  color: #ffe0f3;
+  min-height: 24px;
+  font-size: 14px;
 }
 
 #surprise {
   display: none;
-  margin-top: 30px;
-  padding: 25px;
-  border: 1px solid #ffc9df;
-  border-radius: 20px;
-  background: #ffffff18;
+  animation: appear 1s ease;
 }
 
-.heart {
-  font-size: 25px;
-  margin-top: 25px;
-  animation: bounce 2s infinite;
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.letter {
+  background: #ffffff15;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid #ffd1ec;
+  line-height: 1.8;
+}
+
+.cake {
+  font-size: 75px;
+  margin: 15px;
 }
 
 footer {
-  margin-top: 60px;
-  color: #f5c9dc;
-  font-size: 13px;
+  padding: 25px;
+  color: #e5c9ec;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
-  <div class="tag">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
-
-  <h1>Happy Birthday!</h1>
-
-  <div class="name">Dear Yusuf ❤️</div>
-
-  <p>
-    Today is all about you!
-    May your birthday be filled with happiness,
-    laughter, beautiful memories and everything
-    that makes you smile.
+<header>
+  <div class="tag">A SPECIAL SURPRISE FOR YOU</div>
+  <h1>🎮 YUSUF'S BIRTHDAY QUEST 🎮</h1>
+  <p class="subtitle">
+    Welcome, Yusuf! Your birthday adventure starts here.
+    Complete the game to unlock your surprise!
   </p>
+</header>
 
-  <div class="cake">🎂</div>
+<section class="panel">
 
-  <p>I've got a little surprise for you...</p>
-
-  <button onclick="showSurprise()">
-    Open Your Surprise 🎁
-  </button>
-
-  <div id="surprise">
-    <h2>✨ A Little Message ✨</h2>
-    <br>
-    <p>
-      Thank you for being such a wonderful friend.
-      Every memory, every laugh and every moment
-      is something worth remembering.
-      <br><br>
-      I hope this new year of your life brings
-      endless happiness and amazing opportunities.
-      <br><br>
-      Stay happy and keep shining! ❤️
-    </p>
-    <div class="heart">💗 💗 💗</div>
+  <div class="stats">
+    <span>🎁 Gifts: <span id="score">0</span>/10</span>
+    <span>❤️ Lives: <span id="lives">5</span></span>
   </div>
 
-  <footer>
-    Made with ❤️ just for you
-  </footer>
+  <canvas id="game" width="360" height="480"></canvas>
 
-</div>
+  <p class="hint">
+    Move the basket left and right to catch the falling gifts.
+    Drag your finger across the game screen!
+  </p>
+
+  <button id="start" onclick="startGame()">▶ START GAME</button>
+
+  <p id="message">Ready for your birthday challenge?</p>
+
+</section>
+
+<section class="panel" id="surprise">
+  <h2 style="color:#ffd4ed">🏆 LEVEL COMPLETE! 🏆</h2>
+  <h1>YOU DID IT, YUSUF!</h1>
+  <div class="cake">🎂</div>
+
+  <div class="letter">
+    <h2>💌 A Special Birthday Message</h2>
+    <p>
+      Happy Birthday, Yusuf! ❤️
+      <br><br>
+      Today is your special day, and I wanted to
+      make something different just for you.
+      <br><br>
+      Thank you for being a wonderful friend.
+      All the laughs, memories and little moments
+      are worth remembering.
+      <br><br>
+      May this new year bring you happiness,
+      success, good health and countless reasons
+      to smile.
+      <br><br>
+      Keep being yourself and never stop shining!
+      <br><br>
+      <strong>Wishing you the happiest birthday! 🎉</strong>
+    </p>
+  </div>
+
+  <p style="font-size:25px">🎁 🎈 🎊 ❤️ 🎈 🎁</p>
+  <p>Made with ❤️ just for Yusuf.</p>
+</section>
+
+<footer>
+  A little birthday surprise made with love ❤️
+</footer>
 
 <script>
-function showSurprise() {
-  document.getElementById("surprise").style.display = "block";
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const scoreText = document.getElementById("score");
+const livesText = document.getElementById("lives");
+const message = document.getElementById("message");
+const startButton = document.getElementById("start");
+const surprise = document.getElementById("surprise");
+
+let basket = { x: 155, y: 420, w: 55, h: 35 };
+let gifts = [];
+let score = 0;
+let lives = 5;
+let running = false;
+let lastTime = 0;
+let spawnTime = 0;
+let animation = null;
+let targetX = 155;
+
+function drawBackground() {
+  ctx.clearRect(0, 0, 360, 480);
+
+  for (let i = 0; i < 35; i++) {
+    const x = (i * 83) % 360;
+    const y = (i * 61) % 460;
+    ctx.fillStyle = "#ffffff";
+    ctx.globalAlpha = 0.35 + (i % 4) * 0.15;
+    ctx.beginPath();
+    ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
 }
+
+function drawBasket() {
+  ctx.font = "48px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("🧺", basket.x + basket.w / 2, basket.y + 35);
+}
+
+function drawGifts() {
+  ctx.textAlign = "center";
+  gifts.forEach(gift => {
+    ctx.font = "30px Arial";
+    ctx.fillText(gift.emoji, gift.x, gift.y);
+  });
+}
+
+function drawGame() {
+  drawBackground();
+  drawGifts();
+  drawBasket();
+}
+
+function moveBasket(x) {
+  targetX = Math.max(0, Math.min(305, x - basket.w / 2));
+}
+
+canvas.addEventListener("pointerdown", e => {
+  const rect = canvas.getBoundingClientRect();
+  moveBasket((e.clientX - rect.left) * 360 / rect.width);
+});
+
+canvas.addEventListener("pointermove", e => {
+  if (e.buttons || e.pointerType === "touch") {
+    const rect = canvas.getBoundingClientRect();
+    moveBasket((e.clientX - rect.left) * 360 / rect.width);
+  }
+});
+
+function spawnGift() {
+  const types = ["🎁", "🎀", "🎁", "💝", "🎁"];
+  gifts.push({
+    x: 20 + Math.random() * 320,
+    y: -20,
+    speed: 120 + Math.random() * 70,
+    emoji: types[Math.floor(Math.random() * types.length)]
+  });
+}
+
+function update(delta) {
+  basket.x += (targetX - basket.x) * Math.min(1, delta * 12);
+
+  spawnTime += delta;
+
+  if (spawnTime > 0.8) {
+    spawnGift();
+    spawnTime = 0;
+  }
+
+  gifts.forEach(gift => {
+    gift.y += gift.speed * delta;
+  });
+
+  gifts = gifts.filter(gift => {
+    const caught =
+      gift.y > basket.y &&
+      gift.y < basket.y + 35 &&
+      gift.x > basket.x - 5 &&
+      gift.x < basket.x + basket.w + 5;
+
+    if (caught) {
+      score++;
+      scoreText.textContent = score;
+
+      if (score >= 10) {
+        winGame();
+      }
+      return false;
+    }
+
+    if (gift.y > 480) {
+      lives--;
+      livesText.textContent = lives;
+
+      if (lives <= 0) {
+        loseGame();
+      }
+      return false;
+    }
+
+    return true;
+  });
+}
+
+function gameLoop(time) {
+  if (!running) return;
+
+  const delta = Math.min((time - lastTime) / 1000, 0.04);
+  lastTime = time;
+
+  update(delta);
+  drawGame();
+
+  if (running) {
+    animation = requestAnimationFrame(gameLoop);
+  }
+}
+
+function startGame() {
+  if (animation) cancelAnimationFrame(animation);
+
+  score = 0;
+  lives = 5;
+  gifts = [];
+  spawnTime = 0;
+  basket.x = 155;
+  targetX = 155;
+
+  scoreText.textContent = "0";
+  livesText.textContent = "5";
+
+  surprise.style.display = "none";
+  message.textContent = "Catch 10 gifts! Good luck, Yusuf!";
+  startButton.textContent = "↻ RESTART GAME";
+
+  running = true;
+  lastTime = performance.now();
+
+  animation = requestAnimationFrame(gameLoop);
+}
+
+function winGame() {
+  running = false;
+  if (animation) cancelAnimationFrame(animation);
+
+  drawGame();
+  message.textContent = "You collected all 10 gifts! 🎉";
+  startButton.textContent = "PLAY AGAIN";
+
+  surprise.style.display = "block";
+  surprise.scrollIntoView({ behavior: "smooth" });
+}
+
+function loseGame() {
+  running = false;
+  if (animation) cancelAnimationFrame(animation);
+
+  drawGame();
+  message.textContent = "Almost there! Try again, Yusuf! ❤️";
+  startButton.textContent = "↻ TRY AGAIN";
+}
+
+drawGame();
 </script>
 
 </body>
